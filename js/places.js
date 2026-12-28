@@ -156,6 +156,23 @@ export const SNAP_GROUP = {
   },
   // 紅葉狩り：専用の背景（紅葉の並木道。ユーザーが用意した絵 tools/art/momiji-src.png）。子はまん中の小道に、おうちに来た日と同じ並び
   momiji: { image: 'assets/photo_bg_momiji.webp', floor: 0.9, height: H(0.56, 0.52, 0.48, 0.43) },
+  // 大みそか：専用の背景（2階の夜の部屋。時計は12時の少し前。ユーザーが用意した絵 tools/art/omisoka-room-src.png）。
+  //   front：毛布の絵（背景が透明。写真と同じ 4:3 の上の置き場所のまま）を子の手前に重ね、みんなが毛布にくるまっているように見せる。
+  //   毛布は左右と下が写真の外に出る（tools/omisoka-photo.py）。子は毛布の幅の中に横一列（奥を使わない）。値は 12/27 にユーザーが events-2027 の dev/omisoka-photo.html で決めた
+  omisoka: {
+    image: 'assets/photo_bg_omisoka.webp', front: 'assets/photo_fg_omisoka.webp', floor: 0.95, height: H(0.56, 0.54, 0.52, 0.7),
+    slots: { 1: [{ x: 0.5 }], 2: [{ x: 0.3 }, { x: 0.7 }], 3: [{ x: 0.5 }, { x: 0.27 }, { x: 0.73 }], 4: [{ x: 0.39 }, { x: 0.61 }, { x: 0.18 }, { x: 0.82 }] },
+  },
+  // 1月の窓飾り（島のイベント）：専用の背景（2階の大きな窓。切り紙の窓飾り、窓の下のまん中にクッション2つ。ユーザーが用意した絵 tools/art/madokazari-room-src.png、tools/madokazari-photo.py）。
+  //   子は窓が見えるよう左右に分かれる（3体目・4体目は奥）。値は 12/28 にユーザーが events-2027 の dev/mado-photo.html で決めた。1体の島はないので、1体は2体の大きさと左の場所
+  madokazari: {
+    image: 'assets/photo_bg_madokazari.webp', floor: 0.95, height: H(0.42, 0.42, 0.4, 0.38),
+    slots: {
+      1: [{ x: 0.13 }], 2: [{ x: 0.13 }, { x: 0.87 }],
+      3: [{ x: 0.12 }, { x: 0.88 }, { x: 0.25, back: true }],
+      4: [{ x: 0.11 }, { x: 0.89 }, { x: 0.24, back: true }, { x: 0.77, back: true }],
+    },
+  },
 };
 // 島の記念日の集合写真：周年ごとの台紙の色（台本データの island_anniversary の photo.mount）。並びと置き方は毎年同じ
 //   台紙の内側に写真（photo：左・上・右・下の余白）。数字はふつうの年は右下に小さく、5・10周年は上の真ん中に大きく

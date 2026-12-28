@@ -242,6 +242,8 @@ async function drawGroup(ctx, imgs, cast, spec, weather, base) {
     ctx.fill();
     drawNui(ctx, imgs[i], cast[i].cutout, it.x, it.y, it.w, it.h, it.h / 170);
   }
+  // front：子の手前に重ねる絵（背景が透明。写真と同じ 4:3。大みそかの毛布）
+  if (g.front) ctx.drawImage(await loadImage(base + g.front), 0, 0, SNAP.w, SNAP.h);
 }
 
 async function drawScene(ctx, imgs, cast, spec, date, weather, base, tree) {
